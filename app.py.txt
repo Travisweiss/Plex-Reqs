@@ -13,7 +13,11 @@ def submit():
     requester = request.form.get('requester')
     notes = request.form.get('notes')
 
-    with open('requests.txt', 'a') as f:
+    import os
+
+data_file = os.path.join(os.getcwd(), 'requests.txt')
+with open(data_file, 'a') as f:
+
         f.write(f"[{datetime.now()}] {requester or 'Anonymous'}: {title}\nNotes: {notes or 'None'}\n\n")
 
     return redirect('/thanks')
